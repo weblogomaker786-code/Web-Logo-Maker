@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Logo Maker</title>
+
+<style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: white;
+}
+
+.light {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+/* TOGGLE */
+.toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+  padding: 10px;
+  background: var(--card);
+  border-radius: 8px;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-size: 40px;
+  color: #38bdf8;
+}
+
+.hero p {
+  color: #cbd5f5;
+}
+
+/* BUTTON */
+.btn {
+  background: #25D366;
+  padding: 12px 25px;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* SECTION */
+.section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 15px;
+  width: 260px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.6s;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.price {
+  color: #22c55e;
+  font-size: 24px;
+}
+
+/* CONTACT */
+.contact a {
+  display: block;
+  margin: 5px;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- DARK MODE -->
+<div class="toggle" onclick="toggleMode()">🌙</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Web Logo Maker</h1>
+  <p>Professional Websites & Logos at Affordable Prices</p>
+  <a class="btn" href="https://wa.me/919920964765" target="_blank">Order on WhatsApp</a>
+</div>
+
+<!-- SERVICES -->
+<div class="section">
+  <h2>Our Services</h2>
+  <div class="cards">
+
+    <div class="card">
+      <h3>🌐 Website Design</h3>
+      <p>Modern 1 Page Website</p>
+      <div class="price">₹500</div>
+      <a class="btn" href="https://wa.me/919920964765?text=I want Website">Order</a>
+    </div>
+
+    <div class="card">
+      <h3>🎨 Logo Design</h3>
+      <p>Creative Logo Design</p>
+      <div class="price">₹100</div>
+      <a class="btn" href="https://wa.me/919920964765?text=I want Logo">Order</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div class="section">
+  <h2>Our Work</h2>
+  <p>Add your real designs here</p>
+  <div class="cards">
+    <div class="card"><img src="https://via.placeholder.com/250"></div>
+    <div class="card"><img src="https://via.placeholder.com/250"></div>
+    <div class="card"><img src="https://via.placeholder.com/250"></div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<div class="section">
+  <h2>Why Choose Us?</h2>
+  <p>✔ Fast Delivery (1-2 Days)</p>
+  <p>✔ Affordable Pricing</p>
+  <p>✔ High Quality Design</p>
+  <p>✔ Unlimited Revisions</p>
+</div>
+
+<!-- PAYMENT -->
+<div class="section">
+  <h2>Pay via UPI</h2>
+  <p>Click below to pay</p>
+  <a class="btn" href="upi://pay?pa=yourupi@upi&pn=WebLogoMaker&cu=INR">Pay Now</a>
+</div>
+
+<!-- CONTACT -->
+<div class="section contact">
+  <h2>Contact Us</h2>
+  <a href="mailto:web.logomaker786@gmail.com">📧 web.logomaker786@gmail.com</a>
+  <a href="https://wa.me/919920964765">📱 WhatsApp: 9920964765</a>
+  <a href="https://instagram.com/web.logomaker">📸 Instagram: web.logomaker</a>
+  <a href="#">▶ YouTube: Web.LogoMaker</a>
+</div>
+
+<footer>
+  <p>© 2026 Web Logo Maker</p>
+</footer>
+
+<script>
+function toggleMode() {
+  document.body.classList.toggle("light");
+}
+
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll", () => {
+  cards.forEach(card => {
+    let position = card.getBoundingClientRect().top;
+    let screen = window.innerHeight;
+
+    if(position < screen - 50){
+      card.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+  </html>
